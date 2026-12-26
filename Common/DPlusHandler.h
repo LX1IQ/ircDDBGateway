@@ -60,6 +60,7 @@ public:
 	static void setMaxDongles(unsigned int maxDongles);
 
 	static void startAuthenticator(const wxString& address, CCacheManager* cache);
+	static void stopAuthenticator();
 
 	static void link(IReflectorCallback* handler, const wxString& repeater, const wxString& reflector, const in_addr& address);
 	static void relink(IReflectorCallback* handler, const wxString& reflector);

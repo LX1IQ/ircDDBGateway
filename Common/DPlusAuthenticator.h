@@ -24,6 +24,7 @@
 #include "Timer.h"
 
 #include <wx/wx.h>
+#include <atomic>
 
 #if defined(__WINDOWS__)
 #include "Inaddr.h"
@@ -48,7 +49,7 @@ private:
 	wxString       m_address;
 	CCacheManager* m_cache;
 	CTimer         m_timer;
-	bool           m_killed;
+	std::atomic<bool>           m_killed;
 
 	bool poll(const wxString& callsign, const wxString& hostname, unsigned int port, unsigned char id);
 	bool authenticate(const wxString& callsign, const wxString& hostname, unsigned int port, unsigned char id, bool writeToCache);

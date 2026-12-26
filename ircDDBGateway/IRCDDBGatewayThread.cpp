@@ -446,6 +446,8 @@ void CIRCDDBGatewayThread::run()
 	CDCSHandler::unlink();
 	CCCSHandler::disconnect();
 
+	CDPlusHandler::stopAuthenticator();
+
 	if (m_ddModeEnabled)
 		CDDHandler::finalise();
 

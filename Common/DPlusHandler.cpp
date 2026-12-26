@@ -138,6 +138,15 @@ void CDPlusHandler::startAuthenticator(const wxString& address, CCacheManager* c
 	m_authenticator->start();
 }
 
+void CDPlusHandler::stopAuthenticator()
+{
+	if (m_authenticator != NULL) {
+		m_authenticator->stop();
+		delete m_authenticator;
+		m_authenticator = NULL;
+	}
+}
+
 void CDPlusHandler::setCallsign(const wxString& callsign)
 {
 	m_gatewayCallsign = callsign;
@@ -549,8 +558,7 @@ void CDPlusHandler::clock(unsigned int ms)
 
 void CDPlusHandler::finalise()
 {
-	if (m_authenticator != NULL)
-		m_authenticator->stop();
+	stopAuthenticator();
 
 	for (unsigned int i = 0U; i < m_maxReflectors; i++)
 		delete m_reflectors[i];
